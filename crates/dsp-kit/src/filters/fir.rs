@@ -10,7 +10,7 @@ use std::f32::consts::PI;
 /// processing, crossovers): then the shift cancels frequencies that should have stayed.
 ///
 /// An FIR filter with symmetric weights ("taps") shifts nothing against anything. The
-/// price is a delay of half its length, which [`latency_samples`](Self::latency_samples)
+/// price is a delay of half its number of taps (127 samples for 255 taps), which [`latency_samples`](Self::latency_samples)
 /// tells you, and the work: every output sample takes one multiplication per tap. Use it
 /// with up to a few hundred taps; for long, freely shaped filters see
 /// [`LinearPhaseFilter`](super::LinearPhaseFilter).

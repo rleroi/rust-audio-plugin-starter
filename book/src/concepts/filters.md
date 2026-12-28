@@ -4,17 +4,37 @@ A filter makes some frequencies louder or quieter than others. There are three w
 build one, and `dsp-kit` has all three. They differ in what they cost: CPU, delay, and
 what they do to the *timing* of the sound.
 
-| | IIR | FIR | FFT |
+| | IIR | FIR | FIR, computed with FFTs |
 |---|---|---|---|
 | In `dsp-kit` | `OnePole`, `Biquad`, `Svf` | `Fir` | `LinearPhaseFilter` |
 | Work per sample | a handful of multiplications | one per tap: tens to hundreds | little, in bursts |
-| Latency | none | half its length | a block, plus half its length |
-| Phase | shifts around the cutoff | none ("linear phase") | none |
+| Is the output late? | no | yes: 127 samples for a filter of 255 taps | yes: 3072 samples (64 ms) at 48 kHz |
+| Are some frequencies later than others? | yes, those near the cutoff | no | no |
 | Rings | after a sound | before and after | before and after |
-| Good at | almost everything | short, steep, phase-true filters | long filters with any curve |
+| Good at | almost everything | short, steep filters | long filters with any curve |
 | Example | `eq`, `synth` | | `linear-eq` |
 
 Start with IIR. Reach for the others when you know why.
+
+## Two kinds of "late"
+
+The table has two rows about time, and they are easy to mix up.
+
+**The whole output is late.** Everything comes out some samples after it went in, all
+frequencies alike. This is *latency*. It does not change the sound: the host shifts the
+other tracks by the same amount, and nobody hears it.
+
+**Some frequencies are later than others.** A bass note and its overtones go in
+together and come out slightly apart. This is *phase shift*. It is tiny and does change
+the sound, mostly when the filtered signal is mixed with the unfiltered one: where the
+two are shifted against each other, they partly cancel.
+
+A filter that has none of the second kind is called **linear phase**. The name is
+confusing: it does not mean "has phase", it means "delays every frequency by the same
+time". The price is always the first kind: a linear-phase filter is late as a whole.
+
+So the trade is: IIR is on time but shifts frequencies against each other. Linear phase
+shifts nothing against anything but is late.
 
 ## IIR: filters that feed back
 
@@ -52,15 +72,19 @@ y[n] = h0·x[n] + h1·x[n-1] + ... + h(N-1)·x[n-N+1]
 The weights `h` are called *taps*. No feedback: a click going in is over after N
 samples, and the filter can never blow up.
 
+The length of an FIR filter is its number of taps: how many samples it looks back.
+
 The special thing: when the taps are symmetric (the same read forwards and backwards),
-every frequency is delayed by exactly the same time, half the length of the filter.
-Nothing shifts against anything. That is **linear phase**.
+every frequency is delayed by exactly the same time: half that number, in samples. A
+filter of 255 taps delays everything by 127 samples, 2.6 ms at 48 kHz. Nothing shifts
+against anything. That is **linear phase**.
 
 What you pay:
 
 - **Work.** N multiplications per sample. A steep filter in the bass needs thousands of
   taps.
-- **Latency.** Half the length, always. It has to be [reported to the
+- **Latency.** Half the number of taps, in samples, always. The longer (steeper, more
+  exact in the bass) the filter, the later the output. It has to be [reported to the
   host](timing.md#latency).
 - **Pre-ringing.** A filter rings; a symmetric one rings on *both* sides. Before a drum
   hit there is a faint swell that an IIR filter does not make. Narrow and steep settings
@@ -69,7 +93,7 @@ What you pay:
 In `dsp-kit`: `Fir`, with `Fir::lowpass` and `Fir::highpass` to make taps. Good for up
 to a few hundred taps: crossovers, band-limiting.
 
-## FFT: the same thing, in bulk
+## FFT: the same filter, computed in bulk
 
 The FFT (*fast Fourier transform*) turns a block of samples into its **spectrum**: how
 much of each frequency is in there, and back again. It is a tool rather than a filter,
@@ -85,8 +109,13 @@ each frequency by what the filter does to it, transform back. For long filters t
 far cheaper. `LinearPhaseFilter` works this way: you give it a curve (a function from
 frequency to gain), it makes the taps and filters block by block.
 
-What you pay, on top of what FIR costs: the audio has to be collected into blocks first,
-which adds to the latency, and the work comes in bursts instead of evenly.
+It is still an FIR filter, with everything that goes with one. Only the arithmetic is
+done differently.
+
+What you pay on top: the audio has to be collected into blocks first, which adds to the
+latency, and the work comes in bursts instead of evenly. For `LinearPhaseFilter` at
+48 kHz: 4096 taps make 2048 samples, collecting a block makes 1024 more, together 3072
+samples or 64 ms.
 
 ## Which one?
 
