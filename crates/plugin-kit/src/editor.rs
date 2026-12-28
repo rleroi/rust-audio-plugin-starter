@@ -105,7 +105,8 @@ impl EditorWindow {
     /// Call this from [`Plugin::editor`](nice_plug::prelude::Plugin::editor) and move clones
     /// of whatever `draw` needs (the parameters, meters) into it.
     pub fn editor(&self, draw: impl FnMut(&mut Ui) + Send + 'static) -> Option<Editor> {
-        let app = EditorApp { draw: Box::new(draw), theme: self.theme };
+        let app =
+            EditorApp { draw: Box::new(draw), theme: self.theme, repaint: self.repaint.clone() };
         create_egui_editor(self.state.clone(), self.repaint.clone(), EguiNiceSettings::new(), app)
     }
 }
@@ -115,6 +116,7 @@ impl EditorWindow {
 pub struct EditorApp {
     draw: Box<dyn FnMut(&mut Ui) + Send>,
     theme: Theme,
+    repaint: RepaintNotifier,
 }
 
 impl NiceEguiApp for EditorApp {
@@ -126,6 +128,15 @@ impl NiceEguiApp for EditorApp {
         _frame: &mut Frame,
     ) -> Result<(), HandlerError> {
         self.theme.apply(&egui_ctx);
+        // When a widget asks egui for another frame (an animation, a meter, a list that
+        // opens), pass that on through the window's own repaint flag, which the window looks
+        // at 64 times per second.
+        //
+        // Why not leave it to the windowing library: on macOS, baseview 0.4.2 loses a request
+        // for "the next frame" that is made while a frame is being drawn, which is exactly
+        // when egui makes them. The window then only moves when the mouse does.
+        let repaint = self.repaint.clone();
+        egui_ctx.set_request_repaint_callback(move |_| repaint.request_repaint());
         // The widgets find the host through here: see `host`.
         egui_ctx.data_mut(|data| data.insert_temp(host_id(), Host(nice_gui_ctx)));
         Ok(())

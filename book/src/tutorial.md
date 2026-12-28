@@ -215,11 +215,10 @@ pub fn draw(ui: &mut Ui, params: &MyTremoloParams, output: &OutputLevel) {
 
     header(ui, "My Tremolo", concat!("v", env!("CARGO_PKG_VERSION")));
 
-    // The volume over two rounds of the LFO, drawn with the function the DSP uses.
+    // The volume over one round of the LFO, drawn with the function the DSP uses.
     let depth = params.depth.value();
     ShapeView::new(|phase| gain_at(Shape::Sine.value_at(phase), depth))
         .unipolar()
-        .cycles(2.0)
         .height(92.0)
         .show(ui);
 

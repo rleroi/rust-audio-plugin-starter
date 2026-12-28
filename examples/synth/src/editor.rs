@@ -46,11 +46,7 @@ impl View {
         row(ui, |ui| {
             // Two rounds of the oscillator's wave.
             let waveform = params.wave.value().waveform();
-            ShapeView::new(|phase| waveform.value_at(phase))
-                .cycles(2.0)
-                .width(250.0)
-                .height(110.0)
-                .show(ui);
+            ShapeView::new(|phase| waveform.value_at(phase)).width(250.0).height(110.0).show(ui);
 
             // The envelope, with handles: dragging one moves the parameter behind it.
             let seconds = |param: &nice_plug::prelude::FloatParam| param.value() * 0.001;

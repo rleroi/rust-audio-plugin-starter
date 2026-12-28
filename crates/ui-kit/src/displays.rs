@@ -219,12 +219,10 @@ impl<F: Fn(f32) -> f32> ShapeView<F> {
 
             if let Some(phase) = self.phase {
                 let phase = phase.rem_euclid(1.0);
-                for cycle in &whole_cycles {
-                    let x = cycle + phase;
-                    if x <= self.cycles {
-                        canvas.vline(x, Pen::ghost());
-                        canvas.dot(x, (self.shape)(phase), Pen::trace().width(2.5));
-                    }
+                // One marker, in the first cycle: more than one reads as two things moving.
+                if phase <= self.cycles {
+                    canvas.vline(phase, Pen::ghost());
+                    canvas.dot(phase, (self.shape)(phase), Pen::trace().width(2.5));
                 }
                 canvas.animate();
             }
