@@ -40,7 +40,10 @@ rtrb = "0.4.1"          # lock-free queue between two threads (`dsp_kit::handoff
 hound = "3.5"           # WAV reading/writing (tests, golden files)
 serde_json = "1.0"      # preset files
 symphonia = { version = "0.6.1", default-features = false, features = ["wav", "pcm", "flac", "mp3", "ogg", "vorbis", "aiff"] }  # reading audio files
-rfd = "0.18.0"          # the system's "open file" dialog
+# The system's "open file" dialog. Without its `wayland` feature: that needs the Wayland
+# development libraries to build, and only serves to tie the dialog to a Wayland window,
+# which plugin windows (X11) are not.
+rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal"] }
 
 # --- Testing ----------------------------------------------------------------------------------
 # `warn_debug`: count allocations instead of aborting, so tests can report them properly.
