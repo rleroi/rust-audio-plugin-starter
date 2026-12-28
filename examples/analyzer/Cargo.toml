@@ -1,0 +1,41 @@
+[package]
+name = "analyzer"
+description = "Starter Analyzer: a spectrum analyzer and oscilloscope. Shows how audio gets from the audio thread to the screen."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+# `cdylib` is the plugin that a DAW loads. `lib` lets the standalone app, the tests and the
+# benchmark use the same code.
+crate-type = ["cdylib", "lib"]
+
+[[bin]]
+name = "analyzer"
+path = "src/main.rs"
+required-features = ["standalone"]
+
+[[bench]]
+name = "process"
+harness = false
+
+[features]
+# The standalone app: `cargo xtask dev analyzer`. Off by default, because it pulls in audio and
+# MIDI system libraries that a plugin inside a DAW does not need.
+standalone = ["nice-plug/standalone", "nice-plug/unsafe_standalone_dpi_fix"]
+
+[dependencies]
+# `fft` adds the spectrum analysis, which only this plugin's editor needs.
+dsp-kit = { workspace = true, features = ["fft"] }
+plugin-kit.workspace = true
+ui-kit.workspace = true
+nice-plug.workspace = true
+egui.workspace = true
+
+[dev-dependencies]
+test-kit.workspace = true

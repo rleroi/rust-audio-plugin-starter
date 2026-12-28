@@ -1,0 +1,12 @@
+{
+  // Show the same warnings while typing as `cargo xtask ci` reports.
+  "rust-analyzer.check.command": "clippy",
+  "editor.formatOnSave": true,
+  "editor.rulers": [100],
+  "files.exclude": {
+    "**/*.actual.wav": true
+  },
+  "[rust]": {
+    "editor.defaultFormatter": "rust-lang.rust-analyzer"
+  }
+}

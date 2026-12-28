@@ -1,0 +1,100 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/*",    # shared building blocks (dsp-kit, ui-kit, plugin-kit, test-kit)
+    "examples/*",  # reference plugins - a learning path, safe to delete
+    "plugins/*",   # YOUR plugins - `cargo xtask new <name>` puts them here
+    "templates/*", # what `cargo xtask new` copies; real crates so they always compile
+    "xtask",       # project tooling behind `cargo xtask <command>`
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# Every version lives here, once. Member crates say `foo.workspace = true`.
+[workspace.dependencies]
+# --- Plugin framework -----------------------------------------------------------------------
+# Pinned to exact versions on purpose: the framework is the one part of this template we do not
+# control. See `book/src/framework.md` before changing these three lines.
+# `assert_process_allocs`: debug builds stop with a message when `process` allocates memory.
+nice-plug = { version = "=0.4.2", features = ["assert_process_allocs"] }
+nice-plug-egui = "=0.6.0"
+nice-plug-xtask = "=0.1.1"
+egui = { version = "0.37.0", default-features = false, features = ["default_fonts"] }
+
+# --- Our own crates -------------------------------------------------------------------------
+dsp-kit = { path = "crates/dsp-kit" }
+plugin-kit = { path = "crates/plugin-kit" }
+test-kit = { path = "crates/test-kit" }
+ui-kit = { path = "crates/ui-kit" }
+
+# --- DSP helpers ------------------------------------------------------------------------------
+realfft = "3.5"         # FFT for spectrum displays (never on the audio thread in this template)
+rtrb = "0.4.1"          # lock-free queue between two threads (`dsp_kit::handoff`)
+
+# --- Files (never on the audio thread) --------------------------------------------------------
+hound = "3.5"           # WAV reading/writing (tests, golden files)
+serde_json = "1.0"      # preset files
+symphonia = { version = "0.6.1", default-features = false, features = ["wav", "pcm", "flac", "mp3", "ogg", "vorbis", "aiff"] }  # reading audio files
+rfd = "0.18.0"          # the system's "open file" dialog
+
+# --- Testing ----------------------------------------------------------------------------------
+# `warn_debug`: count allocations instead of aborting, so tests can report them properly.
+nice-assert-no-alloc = { version = "1.0", features = ["warn_debug"] }
+
+# --- Tooling (`xtask` only, never part of a plugin) -------------------------------------------
+anyhow = "1.0"
+cargo_metadata = "0.23.1"
+clap = { version = "4.6", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+sha2 = "0.11"
+toml = "1.2"
+zip = { version = "9.10", default-features = false, features = ["deflate"] }
+
+# ---------------------------------------------------------------------------------------------
+# To build against your own fork of the framework (bug fix that upstream has not merged),
+# uncomment this block and point it at your fork. Nothing else has to change.
+# The procedure is tested: see `book/src/framework.md`.
+#
+# [patch.crates-io]
+# nice-plug        = { git = "https://codeberg.org/YOUR-NAME/nice-plug.git", branch = "fixes" }
+# nice-plug-core   = { git = "https://codeberg.org/YOUR-NAME/nice-plug.git", branch = "fixes" }
+# nice-plug-derive = { git = "https://codeberg.org/YOUR-NAME/nice-plug.git", branch = "fixes" }
+# nice-log         = { git = "https://codeberg.org/YOUR-NAME/nice-plug.git", branch = "fixes" }
+# nice-plug-egui   = { git = "https://codeberg.org/YOUR-NAME/nice-plug.git", branch = "fixes" }
+# ---------------------------------------------------------------------------------------------
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+# Audio code must never panic: a panic on the audio thread takes the whole DAW down.
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+dbg_macro = "warn"
+
+# Debug builds must still run in real time, so: light optimization for our own code (fast to
+# compile), full optimization for dependencies (compiled once).
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = "symbols"
+
+# `cargo build --profile profiling`: release speed, but with symbols for a profiler.
+[profile.profiling]
+inherits = "release"
+debug = true
+strip = "none"

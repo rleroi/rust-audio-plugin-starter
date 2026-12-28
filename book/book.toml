@@ -1,0 +1,12 @@
+[book]
+title = "Rust Audio Plugin Starter"
+description = "Build VST3 and CLAP plugins in Rust: a guide to the starter template."
+language = "en"
+src = "src"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+# Set these two to your own repository to get "edit this page" links.
+# git-repository-url = "https://github.com/YOUR-NAME/YOUR-REPO"
+# edit-url-template = "https://github.com/YOUR-NAME/YOUR-REPO/edit/main/book/{path}"

@@ -1,0 +1,23 @@
+[package]
+name = "dsp-kit"
+description = "Framework-free DSP building blocks. Knows nothing about plugins, hosts or GUIs."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Spectrum analysis (FFT). Off by default so plugins that do not need it stay small.
+fft = ["dep:realfft"]
+
+[dependencies]
+rtrb.workspace = true
+realfft = { workspace = true, optional = true }
+
+[dev-dependencies]
+test-kit.workspace = true

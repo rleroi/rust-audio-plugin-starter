@@ -1,0 +1,22 @@
+# Weekly pull requests for outdated dependencies.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      rust-dependencies:
+        patterns: ["*"]
+    ignore:
+      # The plugin framework is pinned on purpose. Update it by hand, following
+      # "The framework underneath" in the guide.
+      - dependency-name: "nice-plug*"
+      - dependency-name: "nice-log"
+      - dependency-name: "egui*"
+      - dependency-name: "baseview"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

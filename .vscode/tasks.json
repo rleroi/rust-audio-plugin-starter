@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "plugin",
+      "type": "promptString",
+      "description": "Which plugin? (its package name, as in `cargo xtask list`)",
+      "default": "gain"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "Run a plugin as an app (restarts on save)",
+      "type": "shell",
+      "command": "cargo xtask dev ${input:plugin}",
+      "isBackground": true,
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "Install a plugin in my DAW",
+      "type": "shell",
+      "command": "cargo xtask install ${input:plugin}",
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "Run all checks",
+      "type": "shell",
+      "command": "cargo xtask ci",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": ["$rustc"]
+    }
+  ]
+}

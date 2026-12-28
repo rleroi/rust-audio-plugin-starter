@@ -1,0 +1,5 @@
+[alias]
+# `cargo xtask <command>` runs the project's own tooling (see `cargo xtask help`).
+# Release mode on purpose: plugins are bundled in release mode too, so the heavy
+# shared dependencies (serde & friends) are compiled only once.
+xtask = "run --package xtask --release --"

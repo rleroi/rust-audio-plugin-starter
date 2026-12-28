@@ -1,0 +1,36 @@
+{
+  "version": "0.1.0",
+  "params": {
+    "attack": {
+      "f32": 20.0
+    },
+    "bend_range": {
+      "i32": 2
+    },
+    "cutoff": {
+      "f32": 6.5
+    },
+    "decay": {
+      "f32": 400.0
+    },
+    "env_amount": {
+      "f32": 1.0
+    },
+    "release": {
+      "f32": 400.0
+    },
+    "resonance": {
+      "f32": 9.0
+    },
+    "sustain": {
+      "f32": 0.85
+    },
+    "volume": {
+      "f32": -9.0
+    },
+    "wave": {
+      "string": "triangle"
+    }
+  },
+  "fields": {}
+}

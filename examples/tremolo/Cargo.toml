@@ -1,0 +1,40 @@
+[package]
+name = "tremolo"
+description = "Starter Tremolo: an LFO moves the volume, freely or in time with the song. The plugin the tutorial builds."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+# `cdylib` is the plugin that a DAW loads. `lib` lets the standalone app, the tests and the
+# benchmark use the same code.
+crate-type = ["cdylib", "lib"]
+
+[[bin]]
+name = "tremolo"
+path = "src/main.rs"
+required-features = ["standalone"]
+
+[[bench]]
+name = "process"
+harness = false
+
+[features]
+# The standalone app: `cargo xtask dev tremolo`. Off by default, because it pulls in audio and
+# MIDI system libraries that a plugin inside a DAW does not need.
+standalone = ["nice-plug/standalone", "nice-plug/unsafe_standalone_dpi_fix"]
+
+[dependencies]
+dsp-kit.workspace = true
+plugin-kit.workspace = true
+ui-kit.workspace = true
+nice-plug.workspace = true
+egui.workspace = true
+
+[dev-dependencies]
+test-kit.workspace = true

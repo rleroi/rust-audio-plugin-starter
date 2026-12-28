@@ -1,0 +1,11 @@
+# Who makes these plugins? Edit this once.
+#
+# - `name`, `url`, `email` show up in every DAW's plugin info for all plugins in this workspace.
+# - `clap_id_prefix` is used by `cargo xtask new` to build the CLAP ID of a NEW plugin
+#   (`<clap_id_prefix>.<plugin-name>`). IDs of existing plugins are never touched: a plugin ID
+#   must stay the same forever, or DAW projects that use the plugin will not find it again.
+
+name = "Your Name"
+url = "https://example.com"
+email = "you@example.com"
+clap_id_prefix = "com.your-name"

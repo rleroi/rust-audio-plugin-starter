@@ -1,0 +1,39 @@
+{
+  // Debug a plugin as a standalone app (needs the CodeLLDB extension).
+  // Press F5 and type the name of the plugin, for example `gain`.
+  "version": "0.2.0",
+  "inputs": [
+    {
+      "id": "plugin",
+      "type": "promptString",
+      "description": "Which plugin? (its package name, as in `cargo xtask list`)",
+      "default": "gain"
+    }
+  ],
+  "configurations": [
+    {
+      "name": "Debug a plugin as an app",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["build", "--package", "${input:plugin}", "--features", "standalone", "--bin", "${input:plugin}"],
+        "filter": { "kind": "bin" }
+      },
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      // Effects get a drum loop to work on, as with `cargo xtask dev`.
+      "env": { "PLUGIN_DEV_SIGNAL": "1" }
+    },
+    {
+      "name": "Debug the tests of a plugin",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--no-run", "--package", "${input:plugin}", "--test", "dsp"],
+        "filter": { "kind": "test" }
+      },
+      "args": [],
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

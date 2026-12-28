@@ -1,0 +1,4 @@
+# Tests are allowed to unwrap/expect/panic - that is how a test fails.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true

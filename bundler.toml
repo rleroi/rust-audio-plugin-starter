@@ -1,0 +1,43 @@
+# Display names used for the bundles in `target/bundled/`.
+# Key = Cargo package name, `name` = file name of the .vst3 / .clap bundle.
+# `cargo xtask new` adds an entry here for every plugin it scaffolds.
+
+[gain]
+name = "Starter Gain"
+
+[tremolo]
+name = "Starter Tremolo"
+
+[delay]
+name = "Starter Delay"
+
+[saturator]
+name = "Starter Saturator"
+
+[analyzer]
+name = "Starter Analyzer"
+
+[eq]
+name = "Starter EQ"
+
+[compressor]
+name = "Starter Compressor"
+
+[synth]
+name = "Starter Synth"
+
+[arp]
+name = "Starter Arp"
+
+[sampler]
+name = "Starter Sampler"
+
+# The templates behind `cargo xtask new`. They are built and checked like any plugin.
+[template-effect]
+name = "Template Effect"
+
+[template-instrument]
+name = "Template Instrument"
+
+[template-midi-effect]
+name = "Template MIDI Effect"

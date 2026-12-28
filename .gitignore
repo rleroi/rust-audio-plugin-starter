@@ -1,0 +1,8 @@
+/target
+**/*.rs.bk
+.DS_Store
+/book/book
+/.idea
+*.swp
+# Written by a failing audio snapshot test, to listen to. Never the accepted sound.
+*.actual.wav

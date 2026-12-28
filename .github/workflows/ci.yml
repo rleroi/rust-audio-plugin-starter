@@ -1,0 +1,115 @@
+# Runs on every push and pull request: the same checks as `cargo xtask ci`, then every
+# plugin is built and validated on macOS, Windows and Linux.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same branch makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # What plugin windows (and the standalone apps) need to build on Linux.
+  # `cargo xtask doctor` prints the same list.
+  LINUX_PACKAGES: >-
+    pkg-config libx11-xcb-dev libxcb1-dev libxcb-dri2-0-dev libxcb-icccm4-dev
+    libxcb-shape0-dev libxcb-xfixes0-dev libxcursor-dev libxkbcommon-dev libgl-dev
+    libasound2-dev libjack-dev xvfb
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Linux packages
+        run: sudo apt-get update && sudo apt-get install -y $LINUX_PACKAGES
+      # `rust-toolchain.toml` says which Rust: this installs it.
+      - name: Install Rust
+        run: rustup show
+      - uses: Swatinem/rust-cache@v2
+      - name: Format, lints, tests, documentation, architecture
+        run: cargo xtask ci
+      - name: Licences of dependencies
+        uses: EmbarkStudios/cargo-deny-action@v2
+      - name: The guide builds
+        run: |
+          curl -sSL https://github.com/rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/mdbook" build book
+
+  plugins:
+    name: Plugins (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: macOS, os: macos-15 }
+          - { name: Windows, os: windows-2025 }
+          - { name: Linux, os: ubuntu-24.04 }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Linux packages
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y $LINUX_PACKAGES
+      - name: Install Rust
+        run: rustup show
+      - uses: Swatinem/rust-cache@v2
+        with:
+          # The validators are built once and kept.
+          cache-directories: target/tools
+
+      - name: Tests
+        run: cargo xtask test
+
+      - name: Get the validators
+        run: cargo xtask setup
+
+      # pluginval opens every plugin's window, so Linux needs a (virtual) screen.
+      - name: Build and validate every plugin
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            xvfb-run -a cargo xtask validate --all
+          else
+            cargo xtask validate --all
+          fi
+
+      # What a new user does first must keep working: make a plugin from each template,
+      # test it, validate it.
+      - name: New plugins from the templates work
+        run: |
+          cargo xtask new ci-effect
+          cargo xtask new ci-instrument --kind instrument
+          cargo xtask new ci-midi-effect --kind midi-effect
+          cargo test -p ci-effect -p ci-instrument -p ci-midi-effect
+          if [ "$RUNNER_OS" = Linux ]; then
+            xvfb-run -a cargo xtask validate ci-effect ci-instrument ci-midi-effect
+          else
+            cargo xtask validate ci-effect ci-instrument ci-midi-effect
+          fi
+
+      - name: Keep the plugins
+        uses: actions/upload-artifact@v7
+        with:
+          name: plugins-${{ matrix.name }}
+          path: target/bundled
+          retention-days: 7
+
+      - name: Keep the validation logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: validation-logs-${{ matrix.name }}
+          path: target/validation

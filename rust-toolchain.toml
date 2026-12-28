@@ -1,0 +1,5 @@
+# The whole workspace is built and tested with this exact stable toolchain.
+# Bump it deliberately (and run `cargo xtask ci`) instead of floating on "stable".
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
