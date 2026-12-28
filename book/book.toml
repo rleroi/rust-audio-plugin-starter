@@ -8,6 +8,7 @@ src = "src"
 default-theme = "rust"
 # Also for readers whose system is set to dark: otherwise they would get another theme.
 preferred-dark-theme = "rust"
-# Set these two to your own repository to get "edit this page" links.
-# git-repository-url = "https://github.com/YOUR-NAME/YOUR-REPO"
-# edit-url-template = "https://github.com/YOUR-NAME/YOUR-REPO/edit/main/book/{path}"
+# The repository icon and the "edit this page" link at the top right of every page.
+# In a repository of your own made from the template: put your own address here.
+git-repository-url = "https://github.com/rleroi/rust-audio-plugin-starter"
+edit-url-template = "https://github.com/rleroi/rust-audio-plugin-starter/edit/main/book/{path}"

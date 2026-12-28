@@ -25,8 +25,11 @@ output.
 **DAW.** Digital audio workstation: Ableton Live, FL Studio, Reaper and the like. See
 *host*.
 
-**dB (decibel).** A logarithmic measure of level. +6 dB is about twice the amplitude, 0 dB
-is unchanged, -∞ dB is silence.
+**dB (decibel).** A logarithmic measure of level. 0 dB is unchanged, -∞ dB is silence.
++6 dB is twice the amplitude (the sample values, which is what a plugin multiplies:
+`db_to_gain` is `10^(dB/20)`). Power goes with the square of the amplitude, so +3 dB is
+twice the power, and +6 dB four times. Neither is "twice as loud" to the ear: that takes
+about +10 dB.
 
 **Denormal.** A number so close to zero that processors compute with it very slowly.
 

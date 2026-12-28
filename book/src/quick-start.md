@@ -17,8 +17,12 @@ You also need the usual build tools of your system:
 
 ## 2. Get the template
 
-On GitHub, press "Use this template" to get a repository of your own, then clone it. Or
-just clone this one.
+On [GitHub](https://github.com/rleroi/rust-audio-plugin-starter), press "Use this template" to get a repository of your own, then clone
+it. Or just clone the template itself:
+
+```sh
+git clone https://github.com/rleroi/rust-audio-plugin-starter.git
+```
 
 ## 3. Check your computer
 

@@ -1,5 +1,7 @@
 # Rust Audio Plugin Starter
 
+**[Read the guide](https://rleroi.github.io/rust-audio-plugin-starter/)**
+
 A starter template for audio plugins in Rust. Clone it, run one command, and you have a
 plugin that loads in your DAW. Then write the part that is yours: the sound.
 
@@ -86,8 +88,10 @@ The widgets they are made of (`ui-kit`), in both themes:
 
 ## The guide
 
-The book in `book/` explains everything, starting with a tutorial that builds a tremolo.
-Read it in the repository (`book/src`), or as a website:
+**[The guide](https://rleroi.github.io/rust-audio-plugin-starter/)** explains everything,
+starting with a tutorial that builds a tremolo.
+
+Its sources are in `book/src`. To read your own copy as a website:
 
 ```sh
 cargo install mdbook

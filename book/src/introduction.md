@@ -2,7 +2,8 @@
 
 <img src="images/synth.png" alt="Starter Synth, one of the example plugins" width="960">
 
-This is a starter template for audio plugins written in Rust. You clone it, run one command,
+This is the guide to the [Rust Audio Plugin Starter](https://github.com/rleroi/rust-audio-plugin-starter), a starter template for audio
+plugins written in Rust. You clone it, run one command,
 and have a plugin that loads in your DAW. From there you write the part that is yours, the
 sound, and leave the rest as it is.
 
