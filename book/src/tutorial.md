@@ -100,8 +100,12 @@ impl Processor for MyTremolo {
 What is going on:
 
 - **`Settings`** is everything the DSP needs to know for one block of audio, as plain
-  numbers. No plugin types, no knobs.
-- **The struct** holds what must be remembered between samples: where the LFO is.
+  numbers. No plugin types, no knobs. What a block is:
+  [How a plugin gets its audio](basics.md#blocks).
+- **The struct** holds what must be remembered from one block to the next: where the
+  LFO is, and where the depth is on its way to.
+- **The `Smoother`** is there because a volume that jumps makes a click. When the user
+  turns the depth knob, the smoother glides to the new value in 20 ms.
 - **`prepare`** runs before audio starts, when the sample rate is known. **`reset`** runs
   when playback starts over. **`process`** runs for every block of audio: `audio` is one
   slice of samples per channel, and you change them in place.

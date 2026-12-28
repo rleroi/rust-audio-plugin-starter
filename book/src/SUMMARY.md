@@ -5,6 +5,7 @@
 # Getting started
 
 - [Quick start](quick-start.md)
+- [How a plugin gets its audio](basics.md)
 - [Your first plugin: a tremolo](tutorial.md)
 - [From idea to plugin](idea.md)
 
@@ -12,11 +13,11 @@
 
 - [Architecture](concepts/architecture.md)
 - [The rules of the audio thread](concepts/realtime.md)
-- [Filters: IIR, FIR and FFT](concepts/filters.md)
 - [Parameters](concepts/parameters.md)
 - [State and presets](concepts/state.md)
 - [Notes and MIDI](concepts/midi.md)
 - [Tempo, latency and tails](concepts/timing.md)
+- [Filters: IIR, FIR and FFT](concepts/filters.md)
 - [Inputs, outputs and sidechain](concepts/buses.md)
 - [The window](concepts/gui.md)
 - [From the audio thread to the window](concepts/audio-to-gui.md)

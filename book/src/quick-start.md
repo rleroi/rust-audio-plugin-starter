@@ -72,4 +72,4 @@ cargo xtask install my-plugin    # put it in your DAW
 
 Before you give a plugin to anyone else, put your name in `vendor.toml`.
 
-Next: [build a tremolo step by step](tutorial.md).
+Next: [How a plugin gets its audio](basics.md), then [build a tremolo step by step](tutorial.md).

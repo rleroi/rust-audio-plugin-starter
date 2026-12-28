@@ -1,5 +1,8 @@
 # Filters: IIR, FIR and FFT
 
+This chapter is for when you need it: for a first plugin, the filters of `dsp-kit` can be
+used without knowing how they work ([DSP cookbook](../cookbook.md)).
+
 A filter makes some frequencies louder or quieter than others. There are three ways to
 build one, and `dsp-kit` has all three. They differ in what they cost: CPU, delay, and
 what they do to the *timing* of the sound.
@@ -95,8 +98,9 @@ to a few hundred taps: crossovers, band-limiting.
 
 ## FFT: the same filter, computed in bulk
 
-The FFT (*fast Fourier transform*) turns a block of samples into its **spectrum**: how
-much of each frequency is in there, and back again. It is a tool rather than a filter,
+The FFT (*fast Fourier transform*) turns a stretch of samples into its **spectrum**: how
+much of each frequency is in there, and back again. It cannot work on one sample at a
+time: it needs a few hundred or thousand in a row. It is a tool rather than a filter,
 and it shows up in two places:
 
 **Looking at sound.** A spectrum display takes the latest samples, transforms them and
@@ -104,18 +108,30 @@ draws the result. That happens in the window, not on the audio thread: `analyzer
 the curve displays of the EQs do it with `dsp_kit::spectrum::SpectrumAnalyzer`.
 
 **Filtering with long FIR filters.** Summing 4000 products per sample is slow. But
-filtering is the same as *multiplying spectra*: transform a block of audio, multiply
+filtering is the same as *multiplying spectra*: transform a stretch of audio, multiply
 each frequency by what the filter does to it, transform back. For long filters that is
 far cheaper. `LinearPhaseFilter` works this way: you give it a curve (a function from
-frequency to gain), it makes the taps and filters block by block.
+frequency to gain), it makes the taps and filters one chunk of 1024 samples after
+another.
+
+That chunk is the filter's own business. It has nothing to do with the
+[blocks](../basics.md#blocks) in which the host hands over audio: those can be 64 samples
+or 2048, and the filter still works in chunks of 1024. Inside, it collects what comes in
+until it has 1024 samples, runs its FFTs once, and hands out the result bit by bit.
 
 It is still an FIR filter, with everything that goes with one. Only the arithmetic is
 done differently.
 
-What you pay on top: the audio has to be collected into blocks first, which adds to the
-latency, and the work comes in bursts instead of evenly. For `LinearPhaseFilter` at
-48 kHz: 4096 taps make 2048 samples, collecting a block makes 1024 more, together 3072
-samples or 64 ms.
+What you pay on top: waiting for a chunk to fill up adds to the latency, and the work
+comes in bursts instead of evenly. For `LinearPhaseFilter` at 48 kHz:
+
+| | Samples |
+|---|---|
+| Half of its 4096 taps | 2048 |
+| Waiting for a chunk of 1024 to fill | 1024 |
+| Latency | 3072, or 64 ms |
+
+The latency is the same whatever the buffer size of the host is.
 
 ## Which one?
 

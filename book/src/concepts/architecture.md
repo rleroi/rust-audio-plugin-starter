@@ -62,7 +62,7 @@ pub trait Processor {
 }
 ```
 
-`ProcessContext` carries what a block comes with besides audio: the transport (tempo,
+A block is the chunk of audio the host hands over at once ([How a plugin gets its audio](../basics.md#blocks)). `ProcessContext` carries what a block comes with besides audio: the transport (tempo,
 song position), the events (notes) coming in, a place to put events going out, and the
 sidechain input.
 

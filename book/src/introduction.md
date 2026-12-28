@@ -22,8 +22,9 @@ What you get:
 
 ## Who it is for
 
-You know some Rust, or are learning it. You do not need to know how plugins work: the
-template takes care of that, and this book explains it as it comes up.
+You know some Rust, and the basics of audio: what a sample, a sample rate, a decibel and
+an LFO are. You do not need to know how plugins work: the template takes care of that,
+and this book explains it as it comes up.
 
 ## What it does not do
 
@@ -33,6 +34,7 @@ template takes care of that, and this book explains it as it comes up.
 
 ## How to read this book
 
-Do the [quick start](quick-start.md), then the [tutorial](tutorial.md). After that the
+Do the [quick start](quick-start.md), read [How a plugin gets its audio](basics.md) (short, and the
+rest of the book builds on it), then do the [tutorial](tutorial.md). After that the
 chapters under "How it works" are there for when you need them, and the
 [example plugins](examples.md) show each idea in working code.

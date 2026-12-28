@@ -1,7 +1,8 @@
 # The rules of the audio thread
 
-The host calls your `process` function hundreds of times per second, on a thread that has
-one job: deliver the next block of audio in time. At 48 kHz with 64-sample blocks there
+The host calls your `process` function hundreds of times per second, once for every
+[block](../basics.md#blocks) of audio, on a thread that has one job: deliver the next
+block in time. At 48 kHz with 64-sample blocks there
 are 1.3 milliseconds per block, for all plugins in the project together. When a plugin is
 late, the listener hears a click or a dropout.
 
@@ -32,7 +33,7 @@ And one about the sound:
 | Instead of | Do |
 |---|---|
 | Allocating in `process` | Allocate in `prepare`, for the largest block (`spec.max_block_size`) |
-| A `Mutex` between window and audio | Atomics and lock-free handles: [next chapter but one](audio-to-gui.md) |
+| A `Mutex` between window and audio | Atomics and lock-free handles: [From the audio thread to the window](audio-to-gui.md) |
 | Reading a file | Do it on a background thread, hand the result over: see `examples/sampler` |
 | `unwrap()` | `if let`, `.get()`, `.unwrap_or(default)` |
 | Dropping a large buffer | Hand it back to the thread it came from (`dsp_kit::handoff` does this) |

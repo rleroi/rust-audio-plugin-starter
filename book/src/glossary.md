@@ -10,7 +10,7 @@ wrong, lower ones. Distortion and naive oscillators cause it.
 **Automation.** The host changing a parameter over time, as drawn in a lane by the user.
 
 **Block (buffer).** The chunk of audio the host hands to the plugin at once, typically 32
-to 2048 frames.
+to 2048 frames. `process` is called once per block. See [How a plugin gets its audio](basics.md#blocks).
 
 **Bundle.** A plugin as it is installed: a folder (macOS, VST3) or file ending in `.vst3`
 or `.clap`.
