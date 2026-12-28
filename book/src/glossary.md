@@ -37,13 +37,24 @@ is unchanged, -∞ dB is silence.
 **Envelope.** A value that changes over the course of a note or follows the loudness of
 a signal.
 
+**FFT.** Fast Fourier transform: turns a block of samples into its spectrum and back.
+
+**FIR.** A filter whose output is a weighted sum of recent input samples only. Can have
+linear phase. See [Filters](concepts/filters.md).
+
 **Frame.** One moment in time: one sample for each channel.
 
 **Host.** The program that loads the plugin.
 
+**IIR.** A filter that also uses its own recent output. Cheap, without latency, shifts
+phase. See [Filters](concepts/filters.md).
+
 **Latency.** The delay a plugin adds, which it reports so the host can compensate.
 
 **LFO.** Low frequency oscillator: a slow wave used to move a parameter.
+
+**Linear phase.** All frequencies are delayed by the same time, so none shifts against
+another.
 
 **MIDI.** The standard for notes and controller movements.
 

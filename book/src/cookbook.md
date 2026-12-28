@@ -23,9 +23,12 @@ example: `cargo doc -p dsp-kit --open`.
 | EQ bands: peak, shelf, notch, high-pass, low-pass | `filters::Biquad` with `Coefficients` |
 | A filter whose cutoff is modulated fast (synth filter) | `filters::Svf` |
 | Draw the response of a filter | `Coefficients::gain_db_at` |
+| A short lowpass or highpass that shifts no phase (crossovers) | `filters::Fir` |
+| Any curve without phase shift (mastering EQ) | `filters::LinearPhaseFilter` (feature `fft`) |
 
 A biquad is cheap and exact, but dislikes fast changes of its frequency. The SVF costs a
-little more and stays stable when the cutoff is moved every sample.
+little more and stays stable when the cutoff is moved every sample. The last two have
+latency. Which to take, and why: [Filters: IIR, FIR and FFT](concepts/filters.md).
 
 ## Time
 

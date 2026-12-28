@@ -12,6 +12,7 @@
 
 - [Architecture](concepts/architecture.md)
 - [The rules of the audio thread](concepts/realtime.md)
+- [Filters: IIR, FIR and FFT](concepts/filters.md)
 - [Parameters](concepts/parameters.md)
 - [State and presets](concepts/state.md)
 - [Notes and MIDI](concepts/midi.md)

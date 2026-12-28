@@ -1,6 +1,6 @@
 # The example plugins
 
-Ten plugins that build on each other. Each shows a few new ideas and is small enough to
+Eleven plugins that build on each other. Each shows a few new ideas and is small enough to
 read in one sitting. In the DAW they are called "Starter Gain", "Starter Tremolo" and so
 on, so they cannot be confused with real products.
 
@@ -56,7 +56,20 @@ DSP uses, bands that are dragged on the display, a spectrum behind the curve.
 
 Exercise: add a fifth band.
 
-## 6. compressor
+## 6. linear-eq
+
+*The same equalizer, with linear phase.* The curve of the four bands is handed to one
+long filter that works with FFTs. It shifts no frequency against another, and is late as
+a whole instead: latency that is reported to the host and stays the same whatever the
+settings, a bypass that is late by the same amount.
+
+Put it next to `eq` on a drum loop, with a narrow, high boost: this one swells faintly
+*before* each hit. [Filters: IIR, FIR and FFT](concepts/filters.md) explains why.
+
+Exercise: add a "Mix" knob. The dry signal has to be delayed by the latency
+(`dsp_kit::mix::DryWet` does that).
+
+## 7. compressor
 
 *Dynamics.* A sidechain input, an envelope follower, a gain computer with a soft knee,
 lookahead, a gain-reduction meter.
@@ -64,14 +77,14 @@ lookahead, a gain-reduction meter.
 Exercise: turn it into a gate. Below the threshold the signal is turned down instead of
 above it.
 
-## 7. analyzer
+## 8. analyzer
 
 *A spectrum display.* Audio is passed to the window without locks; the FFT runs in the
 window, not on the audio thread; nothing is computed while the window is closed.
 
 Exercise: add a "freeze" switch.
 
-## 8. synth
+## 9. synth
 
 *A polyphonic synthesizer.* Notes, 16 voices with voice stealing, oscillator, filter and
 envelope per voice, pitch bend, MPE and per-note expression, polyphonic modulation in CLAP
@@ -79,7 +92,7 @@ hosts, presets, an on-screen keyboard.
 
 Exercise: add a second oscillator, an octave below, with its own level knob.
 
-## 9. arp
+## 10. arp
 
 *An arpeggiator.* Notes in, notes out; in time with the song, to the sample; every note it
 starts is ended.
@@ -89,7 +102,7 @@ Where to put a MIDI effect differs per host: see
 
 Exercise: add a "Chord" pattern that plays all held notes at once on every step.
 
-## 10. sampler
+## 11. sampler
 
 *Plays a recording.* A file dialog, decoding on a background thread (WAV, AIFF, FLAC, MP3,
 Ogg Vorbis), handing the result to the audio thread without locks, remembering the file in
@@ -99,7 +112,7 @@ Exercise: add a "Reverse" switch.
 
 ## How they are laid out
 
-All ten have the same files:
+All of them have the same files:
 
 ```text
 examples/delay/

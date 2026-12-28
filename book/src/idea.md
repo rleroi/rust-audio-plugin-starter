@@ -42,6 +42,7 @@ a meter, a waveform? [The window](concepts/gui.md) lists what is there.
 | Echo, chorus, flanger, comb filter, reverb | `delay` |
 | Distortion, saturation, bit crushing, waveshaping | `saturator` |
 | EQ, filter, tone control | `eq` |
+| Mastering EQ, crossover, anything that must not shift phase | `linear-eq` |
 | Compressor, gate, limiter, ducker, anything that reacts to level | `compressor` |
 | Meter, tuner, visualizer | `analyzer` |
 | Synthesizer | `synth` |

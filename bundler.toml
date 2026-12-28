@@ -20,6 +20,9 @@ name = "Starter Analyzer"
 [eq]
 name = "Starter EQ"
 
+[linear-eq]
+name = "Starter Linear EQ"
+
 [compressor]
 name = "Starter Compressor"
 
