@@ -15,7 +15,14 @@ left    [     0.00,     0.12,     0.23,     0.31,  ... ]
 right   [     0.00,     0.10,     0.19,     0.27,  ... ]
 ```
 
-In code this is `audio[channel][frame]`. "512 samples" usually means 512 frames.
+In code this is `audio[channel][frame]`: one slice per channel, and a frame is a column
+through them. (Not `L R L R ...` in one slice, as in a WAV file.)
+
+Careful with the word "samples". A DAW that says "buffer size: 512 samples" means 512
+frames: 512 moments in time. In stereo that is 1024 numbers, 512 in each channel. Counted
+literally, samples and frames are only the same in mono. This book follows the habit and
+says "samples" for lengths of time (a latency of 3072 samples, a block of 512 samples):
+read it as "per channel".
 
 ## Blocks
 
