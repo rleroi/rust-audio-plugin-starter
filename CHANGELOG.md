@@ -11,7 +11,7 @@ delete what is below and start your own.
 ### Added
 
 - Workspace with `dsp-kit`, `ui-kit`, `plugin-kit` and `test-kit`.
-- Eleven example plugins: gain, tremolo, delay, saturator, eq, linear-eq, compressor, analyzer, synth,
+- Example plugins: gain, tremolo, delay, saturator, eq, linear-eq, compressor, analyzer, synth,
   arp, sampler.
 - Templates for effects, instruments and MIDI effects, and `cargo xtask new`.
 - `cargo xtask`: dev, install, uninstall, bundle, validate, test, golden, bench,

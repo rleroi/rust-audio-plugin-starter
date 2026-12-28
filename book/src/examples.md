@@ -1,6 +1,6 @@
 # The example plugins
 
-Eleven plugins that build on each other. Each shows a few new ideas and is small enough to
+Plugins that build on each other. Each shows a few new ideas and is small enough to
 read in one sitting. In the DAW they are called "Starter Gain", "Starter Tremolo" and so
 on, so they cannot be confused with real products.
 

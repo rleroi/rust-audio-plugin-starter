@@ -10,7 +10,7 @@ plugin that loads in your DAW. Then write the part that is yours: the sound.
 - **VST3, CLAP and a standalone app** from one codebase, in pure Rust
 - **macOS** (Apple silicon and Intel), **Windows** and **Linux**
 - Works in Ableton Live, FL Studio, Bitwig, Reaper and every other VST3 or CLAP host
-- **Eleven example plugins**, from a one-knob gain to a polyphonic MPE synthesizer
+- **Example plugins**, from a one-knob gain to a polyphonic MPE synthesizer
 - A **GUI kit**: knobs, meters, keyboards, displays for envelopes, spectra and waveforms
 - A **DSP kit**: filters, delays, oscillators, envelopes, LFOs, oversampling, voices
 - **Tests without a DAW**, and checks for the mistakes that cause clicks and crashes
@@ -35,7 +35,7 @@ Other starting points: `--kind instrument`, `--kind midi-effect`.
 
 ```text
 plugins/       your plugins: `cargo xtask new` puts them here
-examples/      eleven reference plugins, safe to delete
+examples/      reference plugins, safe to delete
 templates/     what `cargo xtask new` copies
 crates/
   dsp-kit/     DSP building blocks (plain Rust)

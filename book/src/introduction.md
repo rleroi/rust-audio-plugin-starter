@@ -11,7 +11,7 @@ What you get:
 
 - **VST3 and CLAP plugins, and a standalone app**, from the same code, on macOS (Apple
   silicon and Intel), Windows and Linux.
-- **Eleven example plugins** that build on each other, from a one-knob gain to a polyphonic
+- **Example plugins** that build on each other, from a one-knob gain to a polyphonic
   synthesizer with presets and MPE.
 - **Building blocks**: filters, delay lines, oscillators, envelopes, LFOs, oversampling,
   voice handling (`dsp-kit`); knobs, meters, keyboards and displays for curves, spectra and
