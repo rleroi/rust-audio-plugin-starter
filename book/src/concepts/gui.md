@@ -20,7 +20,15 @@ pub fn draw(ui: &mut Ui, params: &GainParams, output: &OutputLevel) {
 }
 ```
 
+Everything `ui_kit` has, in its two themes:
+
+<img src="../images/widgets-graphite.png" alt="All widgets of ui-kit, dark theme" width="800">
+
+<img src="../images/widgets-aluminium.png" alt="All widgets of ui-kit, light theme" width="800">
+
 ## Controls for parameters
+
+<img src="../images/knobs.png" alt="Knobs: plain, with a default mark, modulated, bipolar, stepped" width="560">
 
 `plugin_kit::widgets` connects a widget to a parameter: name, value text, default and
 range come from the parameter, and changes go to the host.

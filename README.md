@@ -3,6 +3,8 @@
 A starter template for audio plugins in Rust. Clone it, run one command, and you have a
 plugin that loads in your DAW. Then write the part that is yours: the sound.
 
+<img src="book/src/images/synth.png" alt="Starter Synth, one of the example plugins" width="820">
+
 - **VST3, CLAP and a standalone app** from one codebase, in pure Rust
 - **macOS** (Apple silicon and Intel), **Windows** and **Linux**
 - Works in Ableton Live, FL Studio, Bitwig, Reaper and every other VST3 or CLAP host
@@ -67,6 +69,20 @@ Each plugin is four files:
 | `synth` | Polyphony, MPE, presets, on-screen keyboard |
 | `arp` | MIDI in, MIDI out, in time with the song |
 | `sampler` | Loading files in the background |
+
+<p>
+<img src="book/src/images/eq.png" alt="Starter EQ" width="400">
+<img src="book/src/images/compressor.png" alt="Starter Compressor" width="400">
+<img src="book/src/images/analyzer.png" alt="Starter Analyzer" width="400">
+<img src="book/src/images/sampler.png" alt="Starter Sampler" width="400">
+</p>
+
+The widgets they are made of (`ui-kit`), in both themes:
+
+<p>
+<img src="book/src/images/widgets-graphite.png" alt="All widgets, dark theme" width="400">
+<img src="book/src/images/widgets-aluminium.png" alt="All widgets, light theme" width="400">
+</p>
 
 ## The guide
 

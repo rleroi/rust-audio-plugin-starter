@@ -5,8 +5,9 @@ language = "en"
 src = "src"
 
 [output.html]
-default-theme = "light"
-preferred-dark-theme = "navy"
+default-theme = "rust"
+# Also for readers whose system is set to dark: otherwise they would get another theme.
+preferred-dark-theme = "rust"
 # Set these two to your own repository to get "edit this page" links.
 # git-repository-url = "https://github.com/YOUR-NAME/YOUR-REPO"
 # edit-url-template = "https://github.com/YOUR-NAME/YOUR-REPO/edit/main/book/{path}"
