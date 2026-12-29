@@ -116,7 +116,7 @@ Audio Units (Logic Pro) and AAX (Pro Tools). The guide explains the way to Audio
 
 ## Built on
 
-[nice-plug](https://codeberg.org/nice-plug/nice-plug) (the plugin formats) and
+[nice-plug](https://codeberg.org/RustAudio/nice-plug) (the plugin formats) and
 [egui](https://github.com/emilk/egui) (the windows). The framework is pinned and kept at
 arm's length: see "The framework underneath" in the guide.
 

@@ -1,7 +1,7 @@
 # The framework underneath
 
 A plugin has to speak VST3 and CLAP: binary interfaces with many details. A framework
-does that. This template uses [nice-plug](https://codeberg.org/nice-plug/nice-plug) for
+does that. This template uses [nice-plug](https://codeberg.org/RustAudio/nice-plug) for
 it, and this page explains why, and what to do if that has to change.
 
 ## The situation
